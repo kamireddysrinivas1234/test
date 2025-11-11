@@ -5,7 +5,6 @@ from sqlalchemy.orm import Session
 from ..db import get_db, Base, engine
 from .. import schemas, crud, models
 
-# Ensure tables exist for active engine
 Base.metadata.create_all(bind=engine)
 
 router = APIRouter(prefix="/api/users", tags=["users"])

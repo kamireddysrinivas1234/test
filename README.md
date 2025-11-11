@@ -1,27 +1,29 @@
 
-# FastAPI Calculator + Users — 100% Coverage (CI ready)
-
-- `pytest.ini` enforces `--cov-fail-under=100`
-- GitHub Actions workflow: `.github/workflows/ci.yml`
-- Docker: `docker-compose.yml` (API + Postgres + pgAdmin)
+# FastAPI Calculator + Users — CI tests (no 100% gate)
 
 ## Local run
-```bash
+```powershell
 python -m venv .venv
-source .venv/bin/activate  # Windows: .\.venv\Scripts\Activate.ps1
+. .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-pytest
 uvicorn app.main:app --reload
+# http://127.0.0.1:8000
 ```
 
-## Docker
-```bash
-cp .env.example .env
+## Tests
+```powershell
+pytest
+```
+Coverage is reported but not enforced to 100% (gate removed).
+
+## Docker (Postgres + pgAdmin)
+```powershell
+copy .env.example .env
 docker compose up --build -d
-# App: http://localhost:8000
+# App:     http://localhost:8000
 # pgAdmin: http://localhost:5050  (admin@local.dev / admin123)
-# DB URL for host tools: postgresql+psycopg2://postgres:postgres@localhost:5433/fastapi_db
+# Host DB: localhost:5433 (inside compose use db:5432)
 ```
 
 ## CI
-Push to GitHub; Actions will run the tests and fail if coverage < 100%.
+GitHub Actions workflow runs tests on push/PR.
